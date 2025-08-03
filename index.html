@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Junior</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background-color: #fcde76;
+      font-family: 'Arial', sans-serif;
+      flex-direction: column;
+      text-align: center;
+      color: #333;
+    }
+    .container {
+      max-width: 400px;
+      background: #fff9e5;
+      padding: 30px 20px;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(252, 222, 118, 0.5);
+    }
+    h1 {
+      font-size: 2.5em;
+      margin-bottom: 25px;
+      color: #d32f2f;
+    }
+    .question {
+      font-size: 1.3em;
+      margin-bottom: 20px;
+      min-height: 60px;
+    }
+    .buttons {
+      margin-bottom: 30px;
+    }
+    button {
+      font-size: 1.3em;
+      padding: 12px 25px;
+      margin: 0 10px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: bold;
+      color: #fff;
+      user-select: none;
+    }
+    .yes-button {
+      background-color: #4caf50;
+      min-width: 90px;
+    }
+    .no-button {
+      background-color: #fff;
+      color: #d32f2f;
+      min-width: 90px;
+      border: 2px solid #d32f2f;
+    }
+    .yes-button.grow {
+      transform: scale(1.6);
+    }
+    .gif_container img {
+      width: 100%;
+      max-width: 350px;
+      border-radius: 10px;
+      margin-top: 10px;
+      user-select: none;
+    }
+    .image-popup {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: rgba(0, 0, 0, 0.8);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+    .image-popup img {
+      max-width: 90vw;
+      max-height: 90vh;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>AMORE</h1>
+    <div class="question" id="questionText"></div>
+    <div class="buttons">
+      <button class="yes-button" id="yesBtn">Sipi</button>
+      <button class="no-button" id="noBtn">Nou</button>
+    </div>
+    <div class="gif_container">
+      <img
+        src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExbW5lenZyZHI5OXM2eW95b3pmMG40cWVrMDhtNjVuM3A4dGNxa2g2dSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/VM1fcpu2bKs1e2Kdbj/giphy.gif"
+        alt="Cute gif"
+      />
+    </div>
+  </div>
+
+  <div id="popup" class="image-popup" style="display: none;">
+    <img id="popupImg" src="" alt="popup" />
+  </div>
+
+  <script>
+    const questions = [
+      {
+        text: "¿Me gustas, te gusto?",
+        noAction: () => {
+          window.location.href = "https://vm.tiktok.com/ZMSw41fHP/";
+        },
+      },
+      {
+        text: "¿Papitas con helado?",
+        noAction: () => {
+          window.location.href = "https://youtu.be/JSqIgdxL0So?si=uASBNHbsU_qipofJ";
+        },
+      },
+      {
+        text: "¿Me encantas muchísimo, sabías?",
+        image: "img/sipi.png",
+      },
+      {
+        text: "¿TE LA CHUPO?",
+      },
+      {
+        text: "¿Sabías que te amo con toda mi alma?",
+        image: "img/cuc.png",
+      },
+      {
+        text: "¿TE COJO?",
+        image: "img/jaja.png"
+      },
+      {
+        text: "¿Me amas?",
+      },
+      {
+        text: "¿Enserio?",
+      },
+      {
+        text: "¿Por qué?",
+        link: "https://youtu.be/7abk_K7dZaE?si=gZwIv08IZIE3XfMF",
+      },
+      {
+        text: "¿Eres nub en Minecraft?",
+        image: "img/silly.png",
+      },
+      {
+        text: "¿Sabías que eres lo mejor de mi vida<3?",
+        image: "img/love.png",
+      },
+      {
+        text: "¿Confías en mí?",
+        image: "img/lobo.png",
+      },
+      {
+        text: "¿Me coges?",
+        image: "img/test.png",
+      },
+      {
+        text: "¿Sabías que eres mi estrella favorita?",
+        link: "carta_mivi.html",
+      },
+    ];
+
+    let currentIndex = 0;
+    const questionText = document.getElementById("questionText");
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const popup = document.getElementById("popup");
+    const popupImg = document.getElementById("popupImg");
+
+    function updateQuestion() {
+      const q = questions[currentIndex];
+      questionText.textContent = q.text;
+      yesBtn.style.transform = "scale(1)";
+    }
+
+    function showImageThenNext(url) {
+      popupImg.src = url;
+      popup.style.display = "flex";
+      setTimeout(() => {
+        popup.style.display = "none";
+        nextQuestion();
+      }, 3000);
+    }
+
+    function nextQuestion() {
+      currentIndex++;
+      if (currentIndex >= questions.length) currentIndex = 0;
+      updateQuestion();
+    }
+
+    yesBtn.addEventListener("click", () => {
+      const q = questions[currentIndex];
+      if (q.image) {
+        showImageThenNext(q.image);
+        return;
+      }
+      if (q.link) {
+        window.open(q.link, "_blank");
+        nextQuestion();
+        return;
+      }
+      nextQuestion();
+    });
+
+    noBtn.addEventListener("click", () => {
+      const q = questions[currentIndex];
+      let currentScale = parseFloat(yesBtn.style.transform.replace("scale(", "").replace(")", "")) || 1;
+      yesBtn.style.transform = `scale(${currentScale + 0.2})`;
+      if (q.noAction) {
+        q.noAction();
+        return;
+      }
+    });
+
+    updateQuestion();
+  </script>
+</body>
+</html>
